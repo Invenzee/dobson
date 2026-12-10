@@ -1,0 +1,96 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+/* sweeping shine on hover */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--color-primary-dark);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px -10px rgba(181, 30, 50, 0.75);
+}
+
+.btn:hover::before {
+  transform: translateX(120%);
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.arrow {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.btn:hover .arrow {
+  transform: translateX(6px);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}
+
+.pill.lg {
+  /* 279 × 66 with 32.85px text at 1920 */
+  min-width: clamp(190px, 14.5vw, 279px);
+  height: clamp(52px, 3.42vw, 66px);
+  padding-inline: clamp(1.5rem, 2vw, 2.25rem);
+  font-size: clamp(1.25rem, 1.71vw, 2.05rem);
+}
+
+.pill.md {
+  min-width: clamp(190px, 14.5vw, 279px);
+  height: clamp(52px, 3.42vw, 66px);
+  padding-inline: clamp(1.5rem, 2vw, 2.25rem);
+  font-size: clamp(0.875rem, 0.84vw, 1rem);
+}
+
+.rect {
+  border-radius: 0;
+  /* 170 × 40 with 20px text at 1920 */
+  min-width: clamp(120px, 8.85vw, 170px);
+  height: clamp(36px, 2.1vw, 40px);
+  padding-inline: 1rem;
+  font-size: clamp(0.875rem, 1.04vw, 1.25rem);
+}

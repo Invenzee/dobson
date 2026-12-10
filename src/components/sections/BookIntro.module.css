@@ -1,0 +1,115 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg);
+  padding-block: var(--section-y);
+  min-height: 976px;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent 45%, var(--color-primary) 100%);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.media {
+  margin-left: calc(-1 * var(--gutter) - 2vw);
+}
+
+.bookImage {
+  width: min(55.5vw, 1066px);
+  height: auto;
+  max-width: none;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 54.7rem;
+  padding-block: 1rem;
+}
+
+.eyebrow {
+  margin-bottom: clamp(0.5rem, 1.2vw, 0.85rem);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: 0.93;
+  color: var(--color-white);
+  margin-bottom: 0.15em;
+}
+
+.body {
+  max-width: 46ch;
+  margin: 0 0 0.25em;
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.27;
+  color: var(--color-white);
+  text-transform: capitalize;
+}
+
+.cta {
+  margin-top: clamp(2rem, 4.2vw, 3.75rem);
+}
+
+@media (max-width: 1024px) {
+  .section {
+    min-height: 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: left;
+  }
+
+  .media {
+    margin-left: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .bookImage {
+    width: min(85vw, 640px);
+    max-width: 100%;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    text-align: center !important;
+  }
+
+  .body {
+    margin-inline: auto;
+  }
+}
